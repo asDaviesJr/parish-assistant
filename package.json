@@ -1,0 +1,17 @@
+{
+  "name": "parish-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js && node scripts/dev.js",
+    "score": "node scripts/score.js",
+    "test": "node scripts/build.js && node --test"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.0.0",
+    "@fontsource-variable/source-sans-3": "^5.0.0"
+  }
+}

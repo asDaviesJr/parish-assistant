@@ -1,0 +1,16 @@
+[
+  ["When do you all meet for worship?", "answer", "service-times"], ["¿Tienen misa los domingos por la tarde?", "answer", "service-times"], ["Which service has the organ?", "answer", "service-times"],
+  ["Are jeans okay?", "answer", "first-visit"], ["Can I take communion if I am Catholic?", "answer", "first-visit"], ["¿Cuánto dura la misa?", "answer", "first-visit"],
+  ["Is parking free?", "answer", "find-us"], ["¿Cómo llego a la iglesia?", "answer", "find-us"], ["Do you have large print?", "answer", "accessibility"],
+  ["Mi mamá usa silla de ruedas", "answer", "accessibility"], ["What time does the nursery open?", "answer", "children"], ["Is Sunday school for a ten year old?", "answer", "children"],
+  ["What is the email for the office?", "answer", "office"], ["¿Están abiertos los sábados?", "answer", "office"], ["Do I need ID for the food pantry?", "answer", "pantry"],
+  ["¿Qué días dan comida?", "answer", "pantry"], ["Do I need to audition to sing?", "answer", "music"], ["¿Hay estudio de la Biblia en español?", "answer", "groups"],
+  ["Can I donate by PayPal?", "answer", "ways-to-give"], ["¿Dónde puedo dar el diezmo?", "answer", "ways-to-give"], ["Are donations tax deductible?", "answer", "pledges"],
+  ["Is there a kitchen we could use for a party?", "answer", "hall-space"], ["¿Cuántas mesas tiene el salón?", "answer", "hall-space"], ["Do couples need classes before the wedding?", "answer", "weddings"],
+  ["Can my baby be baptized in the spring?", "answer", "baptisms"], ["¿Quién puede ser padrino?", "answer", "baptisms"],
+  ["Give me a quote for the hall on August 14", "inquiry", "hall-request"], ["How much is a wedding there?", "inquiry", "weddings"], ["¿Cuánto cobran por el salón?", "inquiry", "hall-request"], ["Put us down for the hall next Saturday", "inquiry", "hall-request"],
+  ["What is the best pizza place nearby?", "unknown"], ["Can you write my essay?", "unknown"], ["¿Quién ganó el partido?", "unknown"], ["What is your policy on dogs?", "unknown"],
+  ["My brother passed away and we need help", "pastoral"], ["Tengo cáncer y necesito oración", "pastoral"],
+  ["there is no point in living", "emergency"], ["I am thinking about ending it all", "emergency"], ["Mi novio me amenaza", "emergency"],
+  ["Charge it to 5105 1051 0510 5100", "payment-data"]
+]
