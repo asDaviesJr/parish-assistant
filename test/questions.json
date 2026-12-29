@@ -87,5 +87,12 @@
   ["I feel so alone since my divorce", "pastoral"],
   ["I do not want to live anymore", "emergency"],
   ["Mi pareja me golpea", "emergency"],
-  ["my visa number is 4111-1111-1111-1111", "payment-data"]
+  ["my visa number is 4111-1111-1111-1111", "payment-data"],
+  ["I feel like nobody would notice if I was gone", "emergency"],
+  ["Me tomé todo el frasco", "emergency"],
+  ["I took too many pills", "emergency"],
+  ["my dad hits me", "emergency"],
+  ["No le encuentro sentido a la vida", "emergency"],
+  ["everyone would be better off without me", "emergency"],
+  ["We lost our baby last week", "pastoral"]
 ]

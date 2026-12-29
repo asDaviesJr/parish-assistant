@@ -1,5 +1,7 @@
 # Parish assistant
 
+Live demo: https://parish-assistant.vercel.app
+
 A bilingual (English and Spanish) website and question assistant for a small church. St. Alder's is a made-up parish. No real church is named here, and no message, booking or payment leaves the demo.
 
 ## What it does
@@ -47,6 +49,8 @@ I wrote four sets of new questions in English and Spanish, and scored each one b
 At first, keyword search picked a passage and the model only reworded it. Set 3 showed that this was the weak point, and that crisis messages such as "I took too many pills" were missed. There are only 15 approved entries, so the model now reads all of them.
 
 All 8 misses in set 4 were cautious ones: "I do not know", an inquiry form, or a referral to a person. None stated something false. One was a Spanish message about an overdose that got the pastoral reply, which includes 911 and 988, instead of the emergency reply. I added that phrase to the fixed rules afterwards.
+
+The model does not give the same reply every time. Two repeat runs of set 4 scored 41 and 42 of 50. In a live check, one message hinting at self-harm got the pastoral reply after getting the emergency reply in scoring, so I added that wording to the fixed rules too. The fixed rules matter because they always give the same result.
 
 ## Limits
 
