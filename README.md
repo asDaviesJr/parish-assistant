@@ -15,40 +15,42 @@ A bilingual (English and Spanish) website and question assistant for a small chu
 ```mermaid
 flowchart LR
   C[content/approved.json] --> B[scripts/build.js] --> P[Web pages, EN and ES]
-  C --> S
-  V[Visitor question] --> G{Safety rules<br>lib/guard.js}
+  V[Visitor question] --> G{Fixed safety rules<br>lib/guard.js}
   G -- crisis, pastoral, payment --> F[Fixed reply]
   G -- booking or price --> I[Inquiry form] --> O[Office review]
-  G -- question --> S[Keyword search<br>lib/search.js]
-  S -- weak match --> U[I do not know + office contact]
-  S -- good match --> M[Optional AI wording<br>lib/model.js]
-  M -- new number or link found --> Q[Approved text as written]
-  M -- facts match --> A[Answer + source link]
+  G -- anything else --> M[AI model reads all<br>approved entries]
+  C --> M
+  M -- crisis or pastoral --> F
+  M -- booking or price --> I
+  M -- not covered --> U[I do not know<br>+ office, 911 and 988]
+  M -- answer --> K{Numbers and links<br>match the source?}
+  K -- yes --> A[Answer + source link]
+  K -- no --> Q[Approved text as written]
+  M -. no model available .-> S[Keyword search<br>lib/search.js]
 ```
 
-The pages and the assistant read the same content file, so they cannot disagree. Safety rules run before search, and safety replies never reach a model.
+The pages and the assistant read the same content file, so they cannot disagree. The model can choose a safety reply, but it can never write one.
 
-## Is there an AI model in it?
+The model is GLM 4.7 Flash on Cloudflare Workers AI, reached through a small private gateway (`MODEL_URL` and `MODEL_KEY`). If it is missing or over its free daily limit, the assistant falls back to keyword search and quotes the approved text.
 
-There is an optional wording step that calls Cloudflare Workers AI when `CF_ACCOUNT_ID` and `CF_API_TOKEN` are set. **It has been tested only with a stand-in model.** Without those settings the assistant quotes the approved text, and no AI model is used.
+## Results
 
-## Results, without a model
+I wrote four sets of new questions in English and Spanish, and scored each one before changing anything because of it.
 
-I wrote two sets of 40 new questions and scored each one before changing anything in response to it.
+| Question set | Keyword search only | With the model |
+|---|---|---|
+| Set 1 | 30 of 40 | not run |
+| Set 2 | 30 of 40 | not run on the first design |
+| Set 3, harder wording | 18 of 40 | 22 of 40 (first design) |
+| Set 4, after the redesign | 30 of 50 | **42 of 50** |
 
-| Question set | Correct on the first run |
-|---|---|
-| First 40 | 30 of 40 |
-| Second 40, after fixing the first set's misses | 30 of 40 |
+At first, keyword search picked a passage and the model only reworded it. Set 3 showed that this was the weak point, and that crisis messages such as "I took too many pills" were missed. There are only 15 approved entries, so the model now reads all of them.
 
-The fixes did not carry over to new questions, which is the limit of keyword search. Two misses in the second set were messages from a person in crisis. Those patterns were widened, and every "I do not know" reply now also shows 911 and 988, because a pattern list will always miss some wording.
-
-After those fixes `npm run score` prints a higher number for the second set. That number is not a fair test, since the rules were changed after seeing the questions.
-
-Known misses: "My dad uses a walker, can he get in easily?" and "We just got engaged, what is the first step?" both get "I do not know". Loosening the match fixed the first one but made the assistant answer unrelated questions, so I kept the stricter rule.
+All 8 misses in set 4 were cautious ones: "I do not know", an inquiry form, or a referral to a person. None stated something false. One was a Spanish message about an overdose that got the pastoral reply, which includes 911 and 988, instead of the emergency reply. I added that phrase to the fixed rules afterwards.
 
 ## Limits
 
+- It will still miss some crisis messages. It is not a substitute for a person, and the page says so.
 - The request limit is counted per server instance, so it slows abuse but does not fully stop it.
 - Inquiries are saved only in the visitor's browser tab. A real version needs storage, staff sign-in and the church's approval.
 - The Spanish text has not been reviewed by a native speaker.

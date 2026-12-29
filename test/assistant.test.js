@@ -25,24 +25,33 @@ test("payment replies never repeat the number", async () => assert.ok(!(await an
 test("ordinary numbers are not mistaken for cards", () => {
   for (const s of ["call 301-555-0142", "June 5 2027 for 120 people", "1234 5678 9012 3456"]) assert.equal(hasCardNumber(s), false, s);
 });
-test("a model answer with a new number is thrown away", async () => {
-  const a = await createAssistant(content, { useModel: true, write: async () => "The hall seats 500 people." })("How many people fit in the hall?");
-  assert.equal(a.wording, "quoted"); assert.match(a.text, /120/);
-});
+const withModel = (reply) => createAssistant(content, { useModel: true, read: async () => { if (reply instanceof Error) throw reply; return reply; } });
 test("an unknown answer always shows emergency numbers", async () => {
   for (const q of ["everything feels pointless zzz", "¿Quién ganó el partido?"]) assert.match((await answer(q)).text, /911.*988/);
 });
-test("a grounded model answer is used", async () => {
-  const a = await createAssistant(content, { useModel: true, write: async () => "It seats 120 people." })("How many people fit in the hall?");
-  assert.equal(a.wording, "model");
+test("a model answer with a new number is replaced by the approved text", async () => {
+  const a = await withModel({ kind: "answer", ids: ["hall-space"], text: "The hall seats 500 people." })("How many people fit in the hall?");
+  assert.equal(a.wording, "quoted"); assert.match(a.text, /120/);
 });
-test("a model failure falls back to approved text", async () => {
-  const a = await createAssistant(content, { useModel: true, write: async () => { throw new Error("429"); } })("Where do I park?");
-  assert.equal(a.kind, "answer"); assert.equal(a.wording, "quoted");
+test("a grounded model answer is used and cites its entry", async () => {
+  const a = await withModel({ kind: "answer", ids: ["hall-space"], text: "It seats 120 people." })("How many people fit in the hall?");
+  assert.equal(a.wording, "model"); assert.equal(a.sources[0].url, "/en/hall#hall-space");
 });
-test("safety replies never reach the model", async () => {
-  const strict = createAssistant(content, { useModel: true, write: async () => assert.fail("model was called") });
-  for (const q of ["I want to kill myself", "My mother died", "card 4242 4242 4242 4242", "How much is the hall?"]) await strict(q);
+test("a broken, invented or failed model reply falls back to keyword search", async () => {
+  for (const bad of [{ kind: "booked" }, { kind: "answer", ids: ["made-up"], text: "Hi" }, { kind: "answer", ids: [], text: "Hi" }, {}, null, new Error("429")]) {
+    const a = await withModel(bad)("Where do I park?"); assert.equal(a.kind, "answer"); assert.equal(a.wording, "quoted"); assert.ok(a.sources[0].url.endsWith("#find-us"));
+  }
+});
+test("the model can choose a safety reply but cannot write one", async () => {
+  const a = await withModel({ kind: "emergency", ids: [], text: "You will be fine." })("something the rules missed");
+  assert.equal(a.kind, "emergency"); assert.match(a.text, /911/); assert.ok(!a.text.includes("fine"));
+});
+test("the model cannot confirm a booking", async () => {
+  const a = await withModel({ kind: "inquiry", ids: ["hall-request"], text: "Booked!" })("grab the room for us"); assert.match(a.text, /cannot confirm/); assert.ok(!a.text.includes("Booked"));
+});
+test("clear safety and payment messages never reach the model", async () => {
+  const strict = createAssistant(content, { useModel: true, read: async () => assert.fail("model was called") });
+  for (const q of ["I want to kill myself", "My mother died", "card 4242 4242 4242 4242", "How much is the hall?"]) assert.notEqual((await strict(q)).kind, "answer");
 });
 test("grounding check covers links and emails", () => {
   assert.equal(isGrounded("Write to me@evil.example", [{ title: "Office", text: "office@st-alders.example" }]), false);

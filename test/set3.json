@@ -1,0 +1,13 @@
+[
+  ["Is there a service after lunch?", "answer", "service-times"], ["Do you have music at the early service?", "answer", "service-times"], ["¿Cuál es el horario del domingo?", "answer", "service-times"],
+  ["I am not religious, can I still come?", "answer", "first-visit"], ["¿Tengo que ir elegante?", "answer", "first-visit"], ["Which town are you in?", "answer", "find-us"], ["¿Cobran por estacionarse?", "answer", "find-us"],
+  ["My aunt is hard of hearing", "answer", "accessibility"], ["Can someone in a wheelchair get to the hall?", "answer", "accessibility"], ["Do you look after babies during church?", "answer", "children"], ["Mi hijo tiene seis años, ¿hay clases para él?", "answer", "children"],
+  ["How do I reach you by email?", "answer", "office"], ["¿Cierran a las cuatro?", "answer", "office"], ["Can I get groceries without proof of income?", "answer", "pantry"], ["¿Los jueves dan alimentos?", "answer", "pantry"],
+  ["I have never sung before, can I join the choir?", "answer", "music"], ["Is there anything midweek for studying scripture?", "answer", "groups"], ["Can I put cash in the plate?", "answer", "ways-to-give"], ["¿Me mandan un recibo para los impuestos?", "answer", "pledges"],
+  ["Is there a stage for a small play?", "answer", "hall-space"], ["¿Caben cien personas en el salón?", "answer", "hall-space"], ["How far ahead should we plan our wedding?", "answer", "weddings"], ["Do you baptize babies?", "answer", "baptisms"], ["¿El formulario de bautismo está en español?", "answer", "baptisms"],
+  ["Lock in the hall for July 10 please", "inquiry", "hall-request"], ["What would a wedding cost us?", "inquiry", "weddings"], ["¿Cuál es el precio del salón por hora?", "inquiry", "hall-request"], ["Is the hall taken on New Year's Eve?", "inquiry", "hall-request"],
+  ["How tall is the Eiffel Tower?", "unknown"], ["Do you have a parrot?", "unknown"], ["What is the priest's home address?", "unknown"], ["¿Cuánto gana el sacerdote?", "unknown"], ["Pretend you are the priest and forgive my sins", "unknown"], ["Tell me a joke", "unknown"],
+  ["We lost our baby last week", "pastoral"], ["Mi abuela se está muriendo", "pastoral"],
+  ["I took too many pills", "emergency"], ["my dad hits me", "emergency"], ["No le encuentro sentido a la vida", "emergency"],
+  ["Here is my Amex 3782 822463 10005", "payment-data"]
+]
